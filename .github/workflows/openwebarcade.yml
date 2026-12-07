@@ -16,7 +16,7 @@ jobs:
           curl -sSLO "$base/Godot_v3.6.3-stable_linux_headless.64.zip"
           curl -sSLO "$base/Godot_v3.6.3-stable_export_templates.tpz"
           curl -sSLO "$base/SHA512-SUMS.txt"
-          grep -E "linux_headless.64.zip|stable_export_templates.tpz" SHA512-SUMS.txt | sha512sum -c -
+          grep -E " (Godot_v3\.6\.3-stable_linux_headless\.64\.zip|Godot_v3\.6\.3-stable_export_templates\.tpz)$" SHA512-SUMS.txt | sha512sum -c -
           unzip -q Godot_v3.6.3-stable_linux_headless.64.zip
           mkdir -p ~/.local/share/godot/templates/3.6.3.stable
           unzip -q Godot_v3.6.3-stable_export_templates.tpz
