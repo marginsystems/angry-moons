@@ -1,0 +1,36 @@
+name: Open Web Arcade build
+
+on:
+  push:
+    branches: [openwebarcade]
+  workflow_dispatch:
+
+jobs:
+  html5:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 3.6.3 and its export templates
+        run: |
+          base=https://github.com/godotengine/godot/releases/download/3.6.3-stable
+          curl -sSLO "$base/Godot_v3.6.3-stable_linux_headless.64.zip"
+          curl -sSLO "$base/Godot_v3.6.3-stable_export_templates.tpz"
+          curl -sSLO "$base/SHA512-SUMS.txt"
+          grep -E "linux_headless.64.zip|stable_export_templates.tpz" SHA512-SUMS.txt | sha512sum -c -
+          unzip -q Godot_v3.6.3-stable_linux_headless.64.zip
+          mkdir -p ~/.local/share/godot/templates/3.6.3.stable
+          unzip -q Godot_v3.6.3-stable_export_templates.tpz
+          mv templates/* ~/.local/share/godot/templates/3.6.3.stable/
+          rm -f Godot_v3.6.3-stable_linux_headless.64.zip Godot_v3.6.3-stable_export_templates.tpz SHA512-SUMS.txt
+          rmdir templates
+      - name: Export HTML5
+        run: |
+          mkdir -p dist
+          ./Godot_v3.6.3-stable_linux_headless.64 --no-window --export "HTML5" dist/index.html
+          cp LICENSE dist/LICENSE.txt
+          cp Assets/Fonts/OFL.txt dist/PressStart2P-OFL.txt
+          ls -la dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openwebarcade-html5
+          path: dist
