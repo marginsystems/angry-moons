@@ -18,3 +18,8 @@ To the moon? Hell yeah – Shoot first, talk later!
 
 ###   
 This game was created for the [November 2020 GitHub Game Off game jam](https://itch.io/jam/game-off-2020).
+
+
+### Open Web Arcade fork
+
+The ARCADECLASSIC font, which may not be distributed without its author's permission, is replaced by Press Start 2P (SIL Open Font License 1.1, `Assets/Fonts/OFL.txt`). The prebuilt Windows executables and packs in `Releases/` embedded the old font and were removed.
